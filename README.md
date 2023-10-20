@@ -1,97 +1,128 @@
-# WEB-SEM
+# KIV/WEB
 
 Semestrální práce z KIV/WEB
 
----
+_vše v tomto dokumentu se může změnit v průběhu vývoje_
 
-## Theme
+## Téma
 
 Hlídání domácích mazlíčků
 
----
-
-## Project Structure
-
-example structure
+## Struktura Projektu
 
 ```
-Project
-|-- api/
-|   |-- profile_photos/
-|   |-- db_controller.php
-|   `-- router.php
+.
+|-- controller/
+|   |-- home.php
+|   |-- login.php
+|   `-- ...
+|-- model/
+|   |-- auth.php
+|   |-- home.php
+|   |-- login.php
+|   `-- ...
 |-- public/
-|   |-- images/
-|   |-- style/
-|   |   |-- global.css
-|   |   `-- other.css
-|   `-- pages/
-|       |-- home.php
-|       |-- login.php
-|       |-- order.php
-|       `-- register.php
+|   |-- image/
+|   `-- style/
+|       |-- global.css
+|       `-- ...
+|-- view/
+|   |-- _template.html
+|   |-- error.html
+|   |-- home.html
+|   |-- login.html
+|   |-- order.html
+|   `-- ...
 `-- index.php
 ```
 
----
-
-## Database Model
-
-relations are yet not set in stone
+## Diagram Databáze
 
 ```mermaid
 erDiagram
 	WebUserRole {
-		int role_id
-		string label
-		string description
+		INTEGER role_id PK
+		VARCHAR label
+		VARCHAR description
 	}
 	
 	WebUser {
-		string email_address
-		string name
-		string surname
-		int phone_number
-		int role_id
-		image photo
+		VARCHAR email_address PK
+		VARCHAR name
+		VARCHAR surname
+		INTEGER phone_number
+		INTEGER role_id       FK
+		VARCHAR photo_path
 	}
 	
 	Worker {
-		string email_address
-		time shift_start
-		time shift_end
-		currency pay
+		VARCHAR email_address PK,FK
+		TIME shift_start
+		TIME shift_end
+		DECIMAL pay
 	}
 	
 	Pet {
-		int pet_uid
-		string email_address
-		string name
-		string animal_type
-		date date_in
-		date date_out
+		INTEGER pet_uid PK
+		VARCHAR user_email_address FK
+		VARCHAR worker_email_address FK
+		VARCHAR name                 
+		VARCHAR animal_type          
+		DATETIME date_in              
+		DATETIME date_out             
 	}
 	
 	Service {
-		int service_id
-		string label
-		string description
-		currency price
-		int capacity
-		bool availability
+		INTEGER service_id PK
+		VARCHAR label
+		VARCHAR description
+		DECIMAL price
+		INTEGER capacity
+		TINYINT availability
 	}
 	
 	Order {
-		int pet_id
-		int service_id
-		date order_date
+		INTEGER pet_id PK,FK
+		INTEGER service_id PK,FK
+		DATETIME order_time PK
 	}
 	
-	WebUser }|..|| WebUserRole : ""
-	Worker  ||--|| WebUser     : ""
-	WebUser ||..|{ Pet         : ""
-	Pet     ||--|{ Order       : ""
-	Service ||--|{ Order       : ""
+	WebUserRole ||..|{ WebUser : ""
+	Worker      ||--|| WebUser : ""
+	Worker      ||..|{ Pet     : ""
+	WebUser     ||..|{ Pet     : ""
+	Pet         ||--|{ Order   : ""
+	Service     ||--|{ Order   : ""
 ```
 
----
+## WebUserRole
+
+1. SuperAdmin
+	- veškerá správa a kontrola
+2. Admin
+	- správa webu
+	- správa všech uživatelů kromě dalších Adminů a SuperAdmina
+	- správa rolí kromě Admin a SuperAdmin
+	- úprava obsahu
+3. Vedoucí
+	- vše Pracovníka
+	- viditelný status všech mazlíčků
+	- správa Pracovníků (směny, plat, přiřazení mazlíčci, atp)
+4. Pracovník
+	- vše Zákazníka
+	- docházkový systém
+	- viditelný status přirazených mazlíčků
+5. Uživatel
+	- objednání hlídání
+	- objednání služeb
+	- viditelný status svých mazlíčků
+
+#### Poznámky:
+
+Admin nemá možnost upravovat specifické vlastnosti pracovníků (plat, směny, přiřazení mazlíčci, atp). Toto je práce vedoucích. SuperAdmin však k těmto informacím přístup má a může je upravovat.
+
+Je zamýšleno, že SuperAdminem je majitel, který spravuje veškeré funkce svého podniku. Adminy pak představují uživatelé, jejichž náplní práce je správa Webu.
+
+SuperAdmin se nenazývá Majitel, jelikož majitel může najmout na tuto pozici někoho jiného.
+
+SuperAdmin by měl správně existovat právě jeden, ale v případě více majitelů, či v případě navíc najatého SuperAdmina, se může stát, že bude zapotřebí uživatelů s touto rolí více.
