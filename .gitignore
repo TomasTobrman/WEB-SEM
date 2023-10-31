@@ -1,0 +1,14 @@
+
+.DS_Store
+desktop.ini
+
+composer.phar
+composer.lock
+package-lock.json
+
+vendor/
+node_modules/
+
+.idea
+.vscode
+
