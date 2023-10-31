@@ -12,64 +12,74 @@ Hlídání domácích mazlíčků
 
 ```
 .
-|-- controller/
-|   |-- home.php
-|   |-- login.php
-|   `-- ...
-|-- model/
-|   |-- auth.php
-|   |-- home.php
-|   |-- login.php
-|   `-- ...
-|-- public/
-|   |-- image/
-|   `-- style/
-|       |-- global.css
+|-- .git/
+|-- app/
+|   |-- controller/
+|   |   |-- error.php
+|   |   |-- home.php
+|   |   |-- login.php
+|   |   `-- ...
+|   |-- model/
+|   |   |-- auth.php
+|   |   |-- db.php
+|   |   `-- ...
+|   `-- view/
+|       |-- _templates/
+|       |   |-- layout.twig
+|       |   |-- navbar.twig
+|       |   `-- ...
+|       |-- error/index.twig
+|       |-- home/index.twig
+|       |-- login/index.twig
 |       `-- ...
-|-- view/
-|   |-- _template.html
-|   |-- error.html
-|   |-- home.html
-|   |-- login.html
-|   |-- order.html
-|   `-- ...
-`-- index.php
+|-- public/
+|   |-- css/
+|   |   |-- global.css
+|   |   `-- ...
+|   |-- img/
+|   |-- js/
+|   |-- .htaccess
+|   `-- index.php
+|-- .gitignore
+|-- .htaccess
+|-- composer.json
+|-- package.json
+`-- README.md
 ```
 
 ## Diagram Databáze
 
 ```mermaid
 erDiagram
-	WebUserRole {
+	Role {
 		INTEGER role_id PK
 		VARCHAR label
 		VARCHAR description
 	}
 	
-	WebUser {
-		VARCHAR email_address PK
+	User {
+	  INTEGER user_id
+		VARCHAR email_address
 		VARCHAR name
 		VARCHAR surname
 		INTEGER phone_number
-		INTEGER role_id       FK
+		INTEGER role_id FK
 		VARCHAR photo_path
 	}
 	
-	Worker {
-		VARCHAR email_address PK,FK
-		TIME shift_start
-		TIME shift_end
-		DECIMAL pay
+	Shift {
+	  INTEGER shift_id PK
+		VARCHAR email_address FK
+		DATETIME shift_start
+		DATETIME shift_end
 	}
 	
 	Pet {
-		INTEGER pet_uid PK
-		VARCHAR user_email_address FK
-		VARCHAR worker_email_address FK
-		VARCHAR name                 
-		VARCHAR animal_type          
-		DATETIME date_in              
-		DATETIME date_out             
+		INTEGER pet_id PK
+		INTEGER user_id FK
+		VARCHAR name
+		DATETIME date_in
+		DATETIME date_out
 	}
 	
 	Service {
@@ -82,20 +92,22 @@ erDiagram
 	}
 	
 	Order {
-		INTEGER pet_id PK,FK
-		INTEGER service_id PK,FK
-		DATETIME order_time PK
+		INTEGER order_id PK
+		INTEGER user_id FK
+		INTEGER pet_id FK
+		INTEGER service_id FK
+		DATETIME order_time
 	}
 	
-	WebUserRole ||..|{ WebUser : ""
-	Worker      ||--|| WebUser : ""
-	Worker      ||..|{ Pet     : ""
-	WebUser     ||..|{ Pet     : ""
-	Pet         ||--|{ Order   : ""
-	Service     ||--|{ Order   : ""
+	Role    }|--|| User    : "belongs to"
+	User    ||--|{ Shift   : "works"
+	User    }|--|| Pet     : "owns"
+	User    ||--|{ Order   : "works on"
+	Pet     ||--|{ Order   : "gets"
+	Order   }|--|| Service : "provides"
 ```
 
-## WebUserRole
+## Role
 
 1. SuperAdmin
 	- veškerá správa a kontrola
