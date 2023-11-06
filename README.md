@@ -54,7 +54,7 @@ erDiagram
 	Role {
 		INTEGER role_id PK
 		VARCHAR label
-		VARCHAR description
+		TEXT description
 	}
 	
 	User {

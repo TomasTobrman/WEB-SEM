@@ -1,2 +1,11 @@
 {
+	"autoload": {
+		"psr-4": {
+			"Tirea\\": "app/"
+		}
+	},
+	"require": {
+		"filp/whoops": "^2.15",
+		"twig/twig": "^3.7"
+	}
 }
