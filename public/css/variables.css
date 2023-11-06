@@ -1,0 +1,19 @@
+:root {
+	/* https://lospec.com/palette-list/slso8 */
+	/* https://lospec.com/palette-list/sweetie-16 */
+
+	--color-bg-global: #ffecd6;
+	--color-bg-navbar: #203c56;
+	--color-bg-header: #ffecd6;
+	--color-bg-footer: #ffd4a3;
+
+	--color-fg-global: #000000;
+	--color-fg-navbar: #ffecd6;
+	--color-fg-header: #544e68;
+
+	--color-no: #b13e53;
+	--color-yes: #38b764;
+
+	--font-f-global: 'Montserrat', sans-serif;
+	--font-f-header: 'Roboto Slab', serif;
+}

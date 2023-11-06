@@ -17,12 +17,22 @@ class Application
 		if (!$this->controller) {
 			$page = new \Tirea\Controller\Home();
 			$page->index();
+		} elseif (file_exists(APP . "Controller/$this->controller.php")) {
+			$this->controller = "\\Tirea\\Controller\\$this->controller";
+			$this->controller = new $this->controller();
+			if (method_exists($this->controller, $this->action)) {
+				if (!empty($this->params)) {
+					// Call the method and pass arguments to it
+					call_user_func_array(array($this->controller, $this->action), $this->params);
+				} else {
+					// If no parameters are given, just call the method without parameters, like $this->home->method();
+					$this->controller->{$this->action}();
+				}
+			} else {
+				header("location: " . URL . "error");
+			}
 		} else {
-			// for debugging. uncomment this if you have problems with the URL
-			echo 'Controller: ' . $this->controller . '<br>';
-			echo 'Action: ' . $this->action . '<br>';
-			echo 'Parameters: ' . print_r($this->params, true) . '<br>';
-			echo 'GET: ' . print_r($_GET, true) . '<br>';
+			header("location: " . URL . "error");
 		}
 	}
 
@@ -35,7 +45,7 @@ class Application
 		$url = explode('/', $url);
 
 		$this->controller = isset($url[0]) ? $url[0] : null;
-		$this->action = isset($url[1]) ? $url[1] : null;
+		$this->action = isset($url[1]) ? $url[1] : "index";
 
 		unset($url[0], $url[1]);
 
