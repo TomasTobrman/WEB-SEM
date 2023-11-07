@@ -6,6 +6,6 @@ class Error extends \Tirea\Core\Controller
 {
 	public function index()
 	{
-		$this->render('Error/index.twig', ['message' => 'Error']);
+		$this->render('Error/index.twig', ['header' => true, 'message' => 'Error']);
 	}
 }

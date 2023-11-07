@@ -6,6 +6,6 @@ class Home extends \Tirea\Core\Controller
 {
 	public function index()
 	{
-		$this->render('Home/index.twig', ['message' => 'Welcome Home']);
+		$this->render('Home/index.twig', ['header' => true, 'message' => 'Welcome Home']);
 	}
 }
