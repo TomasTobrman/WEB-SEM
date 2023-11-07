@@ -22,10 +22,8 @@ class Application
 			$this->controller = new $this->controller();
 			if (method_exists($this->controller, $this->action)) {
 				if (!empty($this->params)) {
-					// Call the method and pass arguments to it
 					call_user_func_array(array($this->controller, $this->action), $this->params);
 				} else {
-					// If no parameters are given, just call the method without parameters, like $this->home->method();
 					$this->controller->{$this->action}();
 				}
 			} else {
