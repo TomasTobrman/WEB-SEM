@@ -8,8 +8,6 @@ class Controller
 
 	public $model = null;
 
-	protected $twig_loader = null;
-
 	protected $twig = null;
 
 	protected $params = [
@@ -25,10 +23,9 @@ class Controller
 		],
 	];
 
-	public function __construct()
+	public function __construct($twig)
 	{
-		$this->twig_loader = new \Twig\Loader\FilesystemLoader(APP . 'View');
-		$this->twig = new \Twig\Environment($this->twig_loader);
+		$this->twig = $twig;
 	}
 
 	protected function render($view, $params = array())

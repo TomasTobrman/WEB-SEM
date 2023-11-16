@@ -10,16 +10,26 @@ class Application
 
 	private $params = array();
 
+	private $twig_loader = null;
+
+	private $twig = null;
+
 	public function __construct()
 	{
+		if ($this->twig_loader == null)
+			$this->twig_loader = new \Twig\Loader\FilesystemLoader(APP . 'View');
+
+		if ($this->twig == null)
+			$this->twig = new \Twig\Environment($this->twig_loader);
+
 		$this->split_url();
 
 		if (!$this->controller) {
-			$page = new \Tirea\Controller\Home();
+			$page = new \Tirea\Controller\Home($this->twig);
 			$page->index();
 		} elseif (file_exists(APP . "Controller/$this->controller.php")) {
 			$this->controller = "\\Tirea\\Controller\\$this->controller";
-			$this->controller = new $this->controller();
+			$this->controller = new $this->controller($this->twig);
 			if (method_exists($this->controller, $this->action)) {
 				if (!empty($this->params)) {
 					call_user_func_array(array($this->controller, $this->action), $this->params);
