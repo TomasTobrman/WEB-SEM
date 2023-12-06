@@ -22,10 +22,10 @@ class Config
 	private function define_db()
 	{
 		define('DB_TYPE', 'mysql');
-		define('DB_HOST', '127.0.0.1');
+		define('DB_HOST', 'localhost');
 		define("DB_NAME", "websem");
-		define("DB_USER", "root");
-		define("DB_PASS", "root");
+		define("DB_USER", "web");
+		define("DB_PASS", "webaccess");
 		define('DB_CHARSET', 'utf8');
 	}
 }
