@@ -14,27 +14,38 @@ Hlídání domácích mazlíčků
 .
 |-- .git/
 |-- app/
-|   |-- controller/
-|   |   |-- error.php
-|   |   |-- home.php
-|   |   |-- login.php
+|   |-- Config/Config.php
+|   |-- Controller/
+|   |   |-- Error.php
+|   |   |-- Home.php
+|   |   |-- User.php
 |   |   `-- ...
-|   |-- model/
-|   |   |-- auth.php
-|   |   |-- db.php
-|   |   `-- ...
-|   `-- view/
+|   |-- Core/
+|   |   |-- Application.php
+|   |   `-- Controller.php
+|   |-- Model/
+|   |   |-- Auth.php
+|   |   `-- DB.php
+|   `-- View/
 |       |-- _templates/
 |       |   |-- layout.twig
 |       |   |-- navbar.twig
 |       |   `-- ...
-|       |-- error/index.twig
-|       |-- home/index.twig
-|       |-- login/index.twig
+|       |-- Error/index.twig
+|       |-- Home/index.twig
+|       |-- User/
+|       |   |-- index.twig
+|       |   |-- info.twig
+|       |   |-- login.twig
+|       |   `-- register.twig
 |       `-- ...
 |-- public/
 |   |-- css/
+|   |   |-- _colors.css
+|   |   |-- _fonts.css
 |   |   |-- global.css
+|   |   |-- header.css
+|   |   |-- navbar.css
 |   |   `-- ...
 |   |-- img/
 |   |-- js/
@@ -58,8 +69,9 @@ erDiagram
 	}
 	
 	User {
-	  INTEGER user_id
+	  INTEGER user_id PK
 		VARCHAR email_address
+		VARCHAR password
 		VARCHAR name
 		VARCHAR surname
 		INTEGER phone_number
@@ -69,7 +81,7 @@ erDiagram
 	
 	Shift {
 	  INTEGER shift_id PK
-		VARCHAR email_address FK
+		INTEGER user_id FK
 		DATETIME shift_start
 		DATETIME shift_end
 	}
@@ -99,12 +111,12 @@ erDiagram
 		DATETIME order_time
 	}
 	
-	Role    }|--|| User    : "belongs to"
-	User    ||--|{ Shift   : "works"
-	User    }|--|| Pet     : "owns"
-	User    ||--|{ Order   : "works on"
-	Pet     ||--|{ Order   : "gets"
-	Order   }|--|| Service : "provides"
+	Role    ||..|{ User    : ""
+	User    ||..|{ Shift   : ""
+	User    ||..|{ Pet     : ""
+	User    ||..|{ Order   : ""
+	Pet     ||..|{ Order   : ""
+	Order   }|..|| Service : ""
 ```
 
 ## Role
