@@ -1,0 +1,80 @@
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 20pt;
+	margin: 20pt auto;
+	max-width: 360pt;
+	padding: 30pt;
+	background-color: white;
+	border-radius: 10pt;
+	box-shadow: 0 0 4pt #00000030;
+}
+
+.form__title {
+	color: var(--color-fg-header);
+}
+
+.form__group {
+	display: flex;
+	flex-direction: column;
+	gap: 2pt;
+}
+
+.form__label {
+	padding-left: 4pt;
+	font-family: var(--font-f-global);
+	font-weight: light;
+	color: var(--color-fg-header);
+	order: 1;
+}
+
+.form__input {
+	font-family: var(--font-f-global);
+	padding: 6pt 8pt;
+	font-size: 12pt;
+	min-width: 250pt;
+	max-width: 300pt;
+	border: 1px solid #00000030;
+	border-radius: 8pt;
+	order: 2;
+}
+
+.form__submit__button {
+	padding: 6pt 8pt;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	background-color: var(--color-no);
+	border: none;
+	border-radius: 8pt;
+	font-size: 16pt;
+	color: white;
+	font-family: var(--font-f-global);
+	cursor: pointer;
+}
+
+.form__submit__note {
+	text-align: right;
+	text-decoration: none;
+	color: var(--color-fg-header);
+	font-size: 9pt;
+}
+
+.form__submit__note:hover {
+	text-decoration: underline;
+}
+
+.form__added {
+	text-align: center;
+	color: var(--color-fg-header);
+	font-size: 10pt;
+}
+
+.form__added a {
+	color: var(--color-fg-header);
+}
+
+/* .form__input[required] + .form__label::after { */
+/* 	content: ' *'; */
+/* 	color: red; */
+/* } */

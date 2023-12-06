@@ -1,0 +1,36 @@
+{% extends "_templates/layout.twig" %}
+
+{% block title %}Register{% endblock %}
+
+{% block head %}
+{{ parent() }}
+<link rel="stylesheet" href="/css/form.css">
+{% endblock head %}
+
+{% block content %}
+<form class="form" method="post">
+	<h2 class="form__title">SIGN UP</h2>
+	<div class="form__group">
+		<input class="form__input" id="name" name="name" type="text" required />
+		<label class="form__label" for="name">Name</label>
+	</div>
+	<div class="form__group">
+		<input class="form__input" id="surname" name="surname" type="text" required />
+		<label class="form__label" for="surname">Surname</label>
+	</div>
+	<div class="form__group">
+		<input class="form__input" id="email" name="email" type="email" required />
+		<label class="form__label" for="email">Email</label>
+	</div>
+	<div class="form__group">
+		<input class="form__input" id="password" name="password" type="password" pattern=".{8,}" required />
+		<label class="form__label" for="password">Password</label>
+	</div>
+	<div class="form__group">
+		<button class="form__submit__button" id="submit" type="submit">SIGN UP</button>
+	</div>
+	<div class="form__group">
+		<p class="form__added">Already a user? <a href="/auth/login">LOGIN</a></p>
+	</div>
+</form>
+{% endblock %}

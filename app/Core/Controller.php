@@ -18,18 +18,25 @@ class Controller
 		'user' => [
 			// 'status' => 'logged-in',
 			'status' => '',
-			'link' => '/user/login',
+			'link' => '/auth/login',
 			'label' => 'login',
 		],
 	];
 
-	public function __construct($twig)
+	public function __construct($twig, $db)
 	{
 		$this->twig = $twig;
+		$this->db = $db;
 	}
 
-	protected function render($view, $params = array())
+	protected function render($params = array())
 	{
+		$trace = debug_backtrace();
+		$class = explode('\\', $trace[1]['class']);
+		$controller = end($class);
+		$action = $trace[1]['function'];
+
+		$view = "$controller/$action.twig";
 		echo $this->twig->render($view, array_merge($params, $this->params));
 	}
 }

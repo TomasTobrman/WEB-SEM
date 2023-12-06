@@ -4,4 +4,7 @@
 
 {% block content %}
 <h2>User Info</h2>
+{% for role in roles %}
+<p>{{ role[0] }}</p>
+{% endfor %}
 {% endblock %}

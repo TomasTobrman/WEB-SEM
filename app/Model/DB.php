@@ -12,4 +12,9 @@ class DB
 		$this->pdo->exec("set names " . DB_CHARSET);
 		$this->pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 	}
+
+	public function select($table, $column, $condition = null)
+	{
+		return $this->pdo->query("SELECT $column FROM $table" . (isset($condition) ? "WHERE $condition" : "") . ";")->fetchAll();
+	}
 }

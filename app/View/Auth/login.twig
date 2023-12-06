@@ -1,0 +1,29 @@
+{% extends "_templates/layout.twig" %}
+
+{% block title %}Login{% endblock title %}
+
+{% block head %}
+{{ parent() }}
+<link rel="stylesheet" href="/css/form.css">
+{% endblock head %}
+
+{% block content %}
+<form class="form" method="post">
+	<h2 class="form__title">LOGIN</h2>
+	<div class="form__group">
+		<input class="form__input" id="email" name="email" type="email" required />
+		<label class="form__label" for="email">Email</label>
+	</div>
+	<div class="form__group">
+		<input class="form__input" id="password" name="password" type="password" required />
+		<label class="form__label" for="password">Password</label>
+	</div>
+	<div class="form__group">
+		<button class="form__submit__button" id="submit" type="submit">LOGIN</button>
+		<a class="form__submit__note" href="/auth/forgot">Forgot Password?</a>
+	</div>
+	<div class="form__group">
+		<p class="form__added">Need an account? <a href="/auth/signup">SIGN UP</a></p>
+	</div>
+</form>
+{% endblock content %}
