@@ -6,7 +6,6 @@
 	},
 	"require": {
 		"filp/whoops": "^2.15",
-		"twig/twig": "^3.7",
-		"scssphp/scssphp": "^1.11"
+		"twig/twig": "^3.7"
 	}
 }
