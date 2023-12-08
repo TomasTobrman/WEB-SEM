@@ -20,11 +20,7 @@
 	<link rel="stylesheet" href="/css/_fonts.css">
 	<link rel="stylesheet" href="/css/global.css">
 	<link rel="stylesheet" href="/css/navbar.css">
-	<link rel="stylesheet" href="/css/footer.css">
-
-	{% if header %}
-	<link rel="stylesheet" href="/css/header.css">
-	{% endif %}
+	<link rel="stylesheet" href="/css/classes.css">
 
 	<title>{% block title %}{% endblock %}</title>
 
@@ -32,17 +28,28 @@
 </head>
 
 <body>
-	{% include "_templates/navbar.twig" %}
+	<nav class="navbar">
+		<div class="navbar__section navbar__section--left">
+			<p class="navbar__section__logo">Pet Care</p>
+		</div>
+		<div class="navbar__section navbar__section--right">
+			{% for label, link in nav_links %}
+			<a class="navbar__section__link" id="{{ label }}" href="{{ link }}">
+				{{ label }}
+			</a>
+			{% endfor %}
+			<a class="navbar__section__link navbar__section__link--action" href="{{ user.link }}">
+				{{ user.label }}
+			</a>
+		</div>
+	</nav>
 
-	{% if header %}
-	{% include "_templates/header.twig" %}
-	{% endif %}
+	{% block content %}
+	{% endblock content %}
 
-	<div class="content">
-		{% block content %}{% endblock %}
-	</div>
-
-	{% include "_templates/footer.twig" %}
+	<footer class="footer">
+		<p>Copyright (c) 2023 Tomáš Tobrman. All Rights Reserved.</p>
+	</footer>
 </body>
 
 </html>
