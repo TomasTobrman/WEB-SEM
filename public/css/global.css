@@ -21,10 +21,9 @@ body {
 }
 
 .header {
-	font-family: var(--font-highlight);
-
-	font-size: 3rem;
 	width: 100%;
+	margin-top: 64pt;
+	margin-bottom: 16pt;
 
 	display: flex;
 	flex-direction: column;
