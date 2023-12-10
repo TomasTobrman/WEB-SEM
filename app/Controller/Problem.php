@@ -6,11 +6,38 @@ class Problem extends \Tirea\Core\Controller
 {
 	public function index()
 	{
-		$this->render(['header' => true, 'message' => 'Error']);
+		$this->render();
 	}
 
-	public function _404()
+	public function _404($reason = "page_not_found")
 	{
-		$this->render(['header' => true, 'message' => '404']);
+		$msg = "";
+		if (strcmp($reason, "page_not_found") === 0) {
+			$msg = "page not found...";
+		}
+
+		$this->render(['msg' => $msg]);
+	}
+
+	public function _401($reason = "invalid_user_id")
+	{
+		$msg = "";
+		if (strcmp($reason, "invalid_user_id") === 0) {
+			$msg = "invalid user id";
+		}
+
+		$this->render(['msg' => $msg]);
+	}
+
+	public function _500($reason = "server_error")
+	{
+		$msg = "";
+		if (strcmp($reason, "server_error") === 0) {
+			$msg = "internal server error";
+		} elseif (strcmp($reason, "invalid_query") === 0) {
+			$msg = "invalid sql query";
+		}
+
+		$this->render(['msg' => $msg]);
 	}
 }

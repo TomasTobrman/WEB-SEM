@@ -6,12 +6,12 @@
 	max-width: 360pt;
 	padding: 30pt;
 	background-color: white;
-	border-radius: 10pt;
+	border-radius: 4pt;
 	box-shadow: 0 0 4pt #00000030;
 }
 
 .form__title {
-	color: var(--color-fg-header);
+	color: var(--color-text);
 }
 
 .form__group {
@@ -21,22 +21,57 @@
 }
 
 .form__label {
-	padding-left: 4pt;
-	font-family: var(--font-f-global);
+	font-family: var(--font-text);
 	font-weight: light;
-	color: var(--color-fg-header);
+	color: var(--color-text);
 	order: 1;
 }
 
 .form__input {
-	font-family: var(--font-f-global);
+	font-family: var(--font-text);
+	background-color: white;
 	padding: 6pt 8pt;
 	font-size: 12pt;
 	min-width: 250pt;
 	max-width: 300pt;
 	border: 1px solid #00000030;
-	border-radius: 8pt;
+	border-radius: 4pt;
 	order: 2;
+}
+
+.form__checkbox {
+	display: flex;
+	flex-direction: row;
+	justify-content: left;
+	align-items: center;
+	gap: 8pt;
+	order: 2;
+	cursor: pointer;
+}
+
+.form__checkbox__input {
+	cursor: pointer;
+}
+
+.form__checkbox__label {
+	color: var(--color-text);
+}
+
+.form__checkbox__input:checked + .form__checkbox__label {
+	color: var(--color-accent);
+}
+
+.form__checkbox--disabled {
+	cursor: not-allowed;
+}
+
+.form__checkbox--disabled .form__checkbox__input {
+	cursor: not-allowed;
+}
+
+.form__checkbox--disabled .form__checkbox__label {
+	color: var(--color-base04);
+	text-decoration: line-through;
 }
 
 .form__submit__button {
@@ -44,19 +79,26 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	background-color: var(--color-no);
+	background-color: var(--color-primary);
 	border: none;
-	border-radius: 8pt;
+	border-radius: 4pt;
 	font-size: 16pt;
+	font-weight: bold;
 	color: white;
-	font-family: var(--font-f-global);
+	font-family: var(--font-text);
 	cursor: pointer;
+	text-transform: uppercase;
+}
+
+.form__submit__button:hover {
+	background-color: var(--color-accent);
 }
 
 .form__submit__note {
+	color: var(--color-text);
+	opacity: 0.4;
 	text-align: right;
 	text-decoration: none;
-	color: var(--color-fg-header);
 	font-size: 9pt;
 }
 
@@ -65,13 +107,20 @@
 }
 
 .form__added {
+	color: var(--color-text);
 	text-align: center;
-	color: var(--color-fg-header);
 	font-size: 10pt;
 }
 
 .form__added a {
-	color: var(--color-fg-header);
+	color: var(--color-text);
+}
+
+.form__separator {
+	border: none;
+	height: 1px;
+	background-color: var(--color-text);
+	opacity: 0.1;
 }
 
 /* .form__input[required] + .form__label::after { */

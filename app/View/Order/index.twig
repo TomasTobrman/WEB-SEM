@@ -1,0 +1,35 @@
+{% extends '_templates/layout.twig' %}
+
+{% block head %}
+{{ parent() }}
+<link rel="stylesheet" href="/css/form.css">
+{% endblock head %}
+
+{% block title %}Order{% endblock title %}
+
+{% block content %}
+<div class="content">
+	<form class="form" method="post">
+		<h1 class="form__title">Order</h1>
+		<div class="form__group">
+			<input class="form__input" name="petname" id="petname" type="text" />
+			<label class="form__label" form="petname">Pet Name</label>
+		</div>
+		<div class="form__group">
+			{% for service in services %}
+			<label
+				class="form__checkbox {% if service.availability is same as(0) %}form__checkbox--disabled{% endif %}">
+				<input class="form__checkbox__input" name="service_db_{{ service.id }}" type="checkbox"
+					value="{{ service.id }}" {% if service.availability is same as(0) %}disabled{% endif %} />
+				<span class="form__checkbox__label">{{ service.label }} - ${{ service.price }}</span>
+			</label>
+			{% else %}
+			{% endfor %}
+			<label class="form__label">Services</label>
+		</div>
+		<div class="form__group">
+			<button class="form__submit__button" type="submit">order</button>
+		</div>
+	</form>
+</div>
+{% endblock content %}

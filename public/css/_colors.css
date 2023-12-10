@@ -1,16 +1,26 @@
 :root {
-	/* https://lospec.com/palette-list/slso8 */
-	/* https://lospec.com/palette-list/sweetie-16 */
+	/* Base16 */
+	--color-base00: #181818;
+	--color-base01: #282828;
+	--color-base02: #383838;
+	--color-base03: #585858;
+	--color-base04: #b8b8b8;
+	--color-base05: #d8d8d8;
+	--color-base06: #e8e8e8;
+	--color-base07: #f8f8f8;
+	--color-base08: #ab4642;
+	--color-base09: #dc9656;
+	--color-base0A: #f7ca88;
+	--color-base0B: #a1b56c;
+	--color-base0C: #86c1b9;
+	--color-base0D: #7cafc2;
+	--color-base0E: #ba8baf;
+	--color-base0F: #a16946;
 
-	--color-bg-global: #ffecd6;
-	--color-bg-navbar: #203c56;
-	--color-bg-header: #ffecd6;
-	--color-bg-footer: #ffd4a3;
-
-	--color-fg-global: #000000;
-	--color-fg-navbar: #ffecd6;
-	--color-fg-header: #544e68;
-
-	--color-no: #b13e53;
-	--color-yes: #38b764;
+	/* Color Scheme */
+	--color-text:       #09160F;
+	--color-background: #F0F9F3;
+	--color-primary:    #51B87F;
+	--color-secondary:  #9DCDD7;
+	--color-accent:     #75AAC7;
 }

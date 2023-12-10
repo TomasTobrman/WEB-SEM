@@ -11,16 +11,11 @@ class Controller
 	protected $twig = null;
 
 	protected $params = [
-		'nav_links' => [
+		'navbar' => [
 			'home' => '/',
 			'contact' => '/contact',
-		],
-		'user' => [
-			// 'status' => 'logged-in',
-			'status' => '',
-			'link' => '/auth/login',
-			'label' => 'login',
-		],
+			'order' => '/order',
+		]
 	];
 
 	public function __construct($twig, $db)

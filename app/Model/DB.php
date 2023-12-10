@@ -15,6 +15,24 @@ class DB
 
 	public function select($table, $column, $condition = null)
 	{
-		return $this->pdo->query("SELECT $column FROM $table" . (isset($condition) ? "WHERE $condition" : "") . ";")->fetchAll();
+		$stmt = $this->pdo->query("SELECT $column FROM `$table`" . (isset($condition) ? " WHERE $condition" : "") . ";");
+		$stmt->setFetchMode(\PDO::FETCH_ASSOC);
+		return $stmt->fetchAll();
+	}
+
+	public function insert($table, $data)
+	{
+		$columns = "role, ";
+		$values = "5, ";
+
+		foreach ($data as $column => $value) {
+			$columns .= "$column, ";
+			$values .= "'$value', ";
+		}
+
+		$columns = rtrim($columns, ', ');
+		$values = rtrim($values, ', ');
+
+		$this->pdo->exec("INSERT INTO $table ($columns) VALUES ($values);");
 	}
 }

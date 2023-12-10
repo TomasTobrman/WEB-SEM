@@ -1,0 +1,18 @@
+.userinfo {
+	border-collapse: collapse;
+	margin-top: 16pt;
+}
+
+.userinfo__row {
+	border-bottom: 1px solid var(--color-base05);
+}
+
+.userinfo__row__cell {
+	padding: 4pt 8pt;
+}
+
+.userinfo__row__cell--label {
+}
+
+.userinfo__row__cell--value {
+}

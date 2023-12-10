@@ -30,17 +30,15 @@
 <body>
 	<nav class="navbar">
 		<div class="navbar__section navbar__section--left">
-			<p class="navbar__section__logo">Pet Care</p>
+			<a class="navbar__section__logo" href="/">Pet Care</a>
 		</div>
 		<div class="navbar__section navbar__section--right">
-			{% for label, link in nav_links %}
-			<a class="navbar__section__link" id="{{ label }}" href="{{ link }}">
+			{% for label, link in navbar %}
+			<a class="navbar__section__link {% if loop.last %}navbar__section__link--action{% endif %}" id="{{ label }}"
+				href="{{ link }}">
 				{{ label }}
 			</a>
 			{% endfor %}
-			<a class="navbar__section__link navbar__section__link--action" href="{{ user.link }}">
-				{{ user.label }}
-			</a>
 		</div>
 	</nav>
 
@@ -50,6 +48,13 @@
 	<footer class="footer">
 		<p>Copyright (c) 2023 Tomáš Tobrman. All Rights Reserved.</p>
 	</footer>
+
+	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+		integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+		crossorigin="anonymous"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+		integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+		crossorigin="anonymous"></script>
 </body>
 
 </html>
