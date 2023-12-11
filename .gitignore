@@ -8,6 +8,7 @@ package-lock.json
 
 vendor/
 node_modules/
+mysqlworkbench/
 
 .idea
 .vscode
