@@ -9,27 +9,39 @@
 
 {% block content %}
 <div class="content">
-	<form class="form" method="post">
-		<h1 class="form__title">Order</h1>
-		<div class="form__group">
-			<input class="form__input" name="petname" id="petname" type="text" />
-			<label class="form__label" form="petname">Pet Name</label>
-		</div>
-		<div class="form__group">
-			{% for service in services %}
-			<label
-				class="form__checkbox {% if service.availability is same as(0) %}form__checkbox--disabled{% endif %}">
-				<input class="form__checkbox__input" name="service_db_{{ service.id }}" type="checkbox"
-					value="{{ service.id }}" {% if service.availability is same as(0) %}disabled{% endif %} />
-				<span class="form__checkbox__label">{{ service.label }} - ${{ service.price }}</span>
-			</label>
-			{% else %}
-			{% endfor %}
-			<label class="form__label">Services</label>
-		</div>
-		<div class="form__group">
-			<button class="form__submit__button" type="submit">order</button>
-		</div>
-	</form>
+	<div class="form--wrapper">
+		<form class="form" method="post">
+			<h1 class="form__title">Order</h1>
+			<div class="form__group">
+				<input class="form__input" name="petname" id="petname" type="text" required />
+				<label class="form__label" for="petname">Pet Name</label>
+			</div>
+			<hr class="form__separator" />
+			<div class="form__group">
+				<input class="form__input" name="datein" id="datein" type="date" required />
+				<label class="form__label" for="datein">Date In</label>
+			</div>
+			<div class="form__group">
+				<input class="form__input" name="dateout" id="dateout" type="date" required />
+				<label class="form__label" for="dateout">Date Out</label>
+			</div>
+			<hr class="form__separator" />
+			<div class="form__group">
+				{% for service in services %}
+				<label
+					class="form__checkbox {% if service.availability is same as(0) %}form__checkbox--disabled{% endif %}">
+					<input class="form__checkbox__input" name="service[]" type="checkbox" value="{{ service.id }}" {% if
+						service.availability is same as(0) %}disabled{% endif %} />
+					<span class="form__checkbox__label">{{ service.label }} - ${{ service.price }}</span>
+				</label>
+				{% else %}
+				{% endfor %}
+				<label class="form__label">Services</label>
+			</div>
+			<div class="form__group">
+				<button class="form__submit__button" type="submit">order</button>
+			</div>
+		</form>
+	</div>
 </div>
 {% endblock content %}

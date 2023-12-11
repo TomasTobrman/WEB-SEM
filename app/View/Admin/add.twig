@@ -1,0 +1,35 @@
+{% extends '_templates/layout.twig' %}
+
+{% block head %}
+{{ parent() }}
+<link rel="stylesheet" href="/css/form.css">
+{% endblock head %}
+
+{% block title %}Add {{ table|replace({'_': ' '})|title }}{% endblock title %}
+
+{% block content %}
+<div class="content">
+	<div class="form--wrapper">
+		<form class="form" method="post" action="/admin/edit/{{ table }}">
+			<input class="hidden" type="text" value="insert" name="action" />
+			<h1 class="form__title">Add {{ table|replace({'_': ' '})|title }}</h1>
+			{% for row in info %}
+			{% if loop.first %}
+			{% for key in row|keys %}
+			{% if key is same as('id') %}
+			{% else %}
+			<div class="form__group">
+				<input class="form__input" name="{{ key }}" type="text" />
+				<label class="form__label">{{ key|replace({'_': ' '})|title }}</label>
+			</div>
+			{% endif %}
+			{% endfor %}
+			{% endif %}
+			{% endfor %}
+			<div class="form__group">
+				<button class="form__submit__button" id="submit" type="submit">ADD</button>
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock content %}

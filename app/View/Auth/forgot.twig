@@ -9,19 +9,21 @@
 
 {% block content %}
 <div class="content">
-	<form class="form" method="post">
-		<h2 class="form__title">Forgot Password</h2>
-		<div class="form__group">
-			<input class="form__input" id="email" name="email" type="email" required />
-			<label class="form__label" for="email">Email</label>
-		</div>
-		<div class="form__group">
-			<button class="form__submit__button">Reset Password</button>
-		</div>
-		<hr class="form__separator" />
-		<div class="form__group">
-			<p class="form__added">Back go <a href="/auth/login">LOGIN</a></p>
-		</div>
-	</form>
+	<div class="form--wrapper">
+		<form class="form" method="post">
+			<h2 class="form__title">Forgot Password</h2>
+			<div class="form__group">
+				<input class="form__input" id="email" name="email" type="email" required />
+				<label class="form__label" for="email">Email</label>
+			</div>
+			<div class="form__group">
+				<button class="form__submit__button">Reset Password</button>
+			</div>
+			<hr class="form__separator" />
+			<div class="form__group">
+				<p class="form__added">Back go <a href="/auth/login">LOGIN</a></p>
+			</div>
+		</form>
+	</div>
 </div>
 {% endblock content %}

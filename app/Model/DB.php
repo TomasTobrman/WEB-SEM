@@ -22,8 +22,8 @@ class DB
 
 	public function insert($table, $data)
 	{
-		$columns = "role, ";
-		$values = "5, ";
+		$columns = "";
+		$values = "";
 
 		foreach ($data as $column => $value) {
 			$columns .= "$column, ";
@@ -34,5 +34,30 @@ class DB
 		$values = rtrim($values, ', ');
 
 		$this->pdo->exec("INSERT INTO $table ($columns) VALUES ($values);");
+	}
+
+	public function update($table, $data, $condition = 'id = 0')
+	{
+		$set = "";
+
+		foreach ($data as $column => $value) {
+			if ($value == null) {
+				$set .= "$column = null, ";
+				continue;
+			}
+
+			$set .= "$column = '$value', ";
+		}
+
+		$set = rtrim($set, ', ');
+
+		$sql = "UPDATE $table SET $set WHERE $condition;";
+		$this->pdo->exec($sql);
+	}
+
+	public function remove($table, $condition = 'id = 0')
+	{
+		$sql = "DELETE FROM $table WHERE $condition;";
+		$this->pdo->exec($sql);
 	}
 }

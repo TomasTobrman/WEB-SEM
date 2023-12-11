@@ -1,0 +1,67 @@
+{% extends '_templates/layout.twig' %}
+
+{% block head %}
+<link rel="stylesheet" href="/css/userinfo.css">
+<link rel="stylesheet" href="/css/form.css">
+<script src="/js/jquery-3.7.1.min.js"></script>
+{{ parent() }}
+{% endblock head %}
+
+{% block title %}Edit {{ table|replace({'_': ' '})|title }}{% endblock title %}
+
+{% block content %}
+<div class="content flex-column flex-center">
+	<h1 class="header">{{ table|replace({'_': ' '})|title }}</h1>
+	<div class="userinfo--wrapper">
+		<table class="userinfo">
+			<tbody>
+				{% for entry, row in info %}
+				{% if loop.first %}
+				<tr class="userinfo__row">
+					<td></td>
+					{% for key, value in row %}
+					<th class="userinfo__row__cell userinfo__row__cell--label">
+						{{ key|replace({'_': ' '})|title }}
+					</th>
+					{% endfor %}
+				</tr>
+				{% endif %}
+				<tr class="userinfo__row" data-row="{{ row.id }}">
+					{% if table is same as('user') and (row.role is same as(1) or (row.role is same as(2) and roleid is
+					same as(2))) %}
+					<td class="userinfo__row__cell"></td>
+					{% else %}
+					{% if 2 >= roleid %}
+					<td class="userinfo__row__cell">
+						<button class="userinfo__button userinfo__button--square color-error-bg"
+							onclick="remove_row({{ row.id }})">-</button>
+					</td>
+					{% endif %}
+					{% endif %}
+					{% for key, value in row %}
+					<td class="userinfo__row__cell userinfo__row__cell--value" data-column="{{ key }}"
+						data-row="{{ row.id }}" {% if table is same as('user') and (row.role is same as(1) or (row.role
+						is same as(2) and roleid is same as(2))) %} {% else %} ondblclick="open_edit(this, '{{ key }}')"
+						{% endif %}>
+						{{ value }}
+					</td>
+					{% endfor %}
+				</tr>
+				{% else %}
+				<tr class="userinfo__row">
+					<th class="userinfo__row__cell userinfo__row__cell--label">
+						nothing here...
+					</th>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+	<a href="/admin/add/{{ table }}" class="userinfo__button userinfo__button--square">+</a>
+</div>
+<div class="float">
+	<input id="edit_input" class="form__input hidden" onfocusout="close_edit()" onkeydown="process_edit(event)"
+		type="text" />
+</div>
+<script src="/js/admin.js"></script>
+{% endblock content %}

@@ -4,24 +4,49 @@ namespace Tirea\Core;
 
 class Controller
 {
-	public $db = null;
-
-	public $model = null;
+	protected $db = null;
 
 	protected $twig = null;
 
-	protected $params = [
-		'navbar' => [
-			'home' => '/',
-			'contact' => '/contact',
-			'order' => '/order',
-		]
-	];
+	protected $params = array();
 
 	public function __construct($twig, $db)
 	{
 		$this->twig = $twig;
 		$this->db = $db;
+
+		if (!array_key_exists('roleid', $_SESSION)) {
+			$_SESSION['roleid'] = 6;
+		}
+
+		if (!array_key_exists('userid', $_SESSION)) {
+			$_SESSION['userid'] = 0;
+		}
+
+		$links = [
+			'navbar' => [
+				'home' => '/',
+				1 => [],
+				2 => [],
+				3 => ['admin' => '/admin'],
+				4 => [],
+				5 => [
+					'my info' => '/user',
+				],
+				':login' => [
+					'login' => '/auth/login',
+					'logout' => '/auth/logout'
+				],
+				':action' => ['order' => '/order'],
+			]
+		];
+
+		$this->params = [
+			'roleid' => $_SESSION['roleid'],
+			'userid' => $_SESSION['userid'],
+		];
+
+		$this->params = array_merge($this->params, $links);
 	}
 
 	protected function render($params = array())

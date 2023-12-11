@@ -1,0 +1,49 @@
+{% extends '_templates/layout.twig' %}
+
+{% block head %}
+{{ parent() }}
+<link rel="stylesheet" href="/css/userinfo.css">
+{% endblock head %}
+
+{% block title %}My Orders{% endblock title %}
+
+{% block content %}
+<div class="content flex-column flex-center">
+	<h1 class="header">My Orders</h1>
+	<div class="userinfo--wrapper">
+		<table class="userinfo">
+			<tbody>
+				{% for entry, row in info %}
+				{% if loop.first %}
+				<tr class="userinfo__row">
+					{% for key, value in row %}
+					<th class="userinfo__row__cell userinfo__row__cell--label">{{ key|replace({'_': ' '})|title }}</th>
+					{% endfor %}
+				</tr>
+				{% endif %}
+				<tr class="userinfo__row">
+					{% for key, value in row %}
+					{% if key is same as('password') %}
+					{% else %}
+					<td class="userinfo__row__cell">
+						{% if value is null %}
+						<i>none</i>
+						{% else %}
+						{{ value }}
+						{% endif %}
+					</td>
+					{% endif %}
+					{% endfor %}
+				</tr>
+				{% else %}
+				<tr class="userinfo__row">
+					<th class="userinfo__row__cell userinfo__row__cell--label">
+						nothing here...
+					</th>
+				</tr>
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
+</div>
+{% endblock content %}

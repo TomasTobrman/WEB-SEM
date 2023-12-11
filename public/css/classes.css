@@ -1,3 +1,9 @@
+.hidden { display: none; }
+.disabled {
+	color: var(--color-base04);
+	text-decoration: line-through;
+}
+
 .color-text-bg { background-color: var(--color-text); }
 .color-text-fg { color: var(--color-text); }
 
@@ -12,6 +18,9 @@
 
 .color-accent-bg { background-color: var(--color-accent); }
 .color-accent-fg { color: var(--color-accent); }
+
+.color-error-bg { background-color: var(--color-base08); }
+.color-error-fg { color: var(--color-base08); }
 
 .text-center { text-align: center; }
 .text-right { text-align: right; }
@@ -36,4 +45,10 @@
 .flex-column {
 	display: flex;
 	flex-direction: column;
+}
+
+.flex-center {
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }

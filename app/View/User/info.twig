@@ -8,29 +8,31 @@
 {% block title %}User Info{% endblock %}
 
 {% block content %}
-<div class="content">
+<div class="content flex-column flex-center">
 	<h1 class="header">User Info</h1>
-	<table class="userinfo">
-		<tbody>
-			{% for label,value in info %}
-			{% if label is same as('id') or label is same as('password') or label is same
-			as('role') %}
-			{% else %}
-			<tr class="userinfo__row">
-				<th class="userinfo__row__cell userinfo__row__cell--label text-left">
-					{{ label }}
-				</th>
-				<td class="userinfo__row__cell userinfo__row__cell--value text-right">
-					{% if value is null %}
-					none
-					{% else %}
-					{{ value }}
-					{% endif %}
-				</td>
-			</tr>
-			{% endif %}
-			{% endfor %}
-		</tbody>
-	</table>
+	<div class="userinfo--wrapper">
+		<table class="userinfo">
+			<tbody>
+				{% for label,value in info %}
+				{% if label is same as('id') or label is same as('password') or label is same
+				as('role') %}
+				{% else %}
+				<tr class="userinfo__row">
+					<th class="userinfo__row__cell userinfo__row__cell--label text-left">
+						{{ label|title }}
+					</th>
+					<td class="userinfo__row__cell userinfo__row__cell--value text-right">
+						{% if value is null %}
+						<i>none</i>
+						{% else %}
+						{{ value }}
+						{% endif %}
+					</td>
+				</tr>
+				{% endif %}
+				{% endfor %}
+			</tbody>
+		</table>
+	</div>
 </div>
 {% endblock %}

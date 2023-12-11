@@ -24,6 +24,8 @@ class Problem extends \Tirea\Core\Controller
 		$msg = "";
 		if (strcmp($reason, "invalid_user_id") === 0) {
 			$msg = "invalid user id";
+		} else if (strcmp($reason, "privileges") === 0) {
+			$msg = "insufficient privileges";
 		}
 
 		$this->render(['msg' => $msg]);

@@ -24,6 +24,7 @@ body {
 	width: 100%;
 	margin-top: 64pt;
 	margin-bottom: 16pt;
+	font-family: 'Roboto Slab', serif;
 
 	display: flex;
 	flex-direction: column;
@@ -41,4 +42,24 @@ body {
 .content {
 	max-width: 900px;
 	padding: 8px 16px;
+}
+
+.float {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+
+.logo-long {
+	mask-image: url('../svg/logo_long.svg');
+	-webkit-mask-image: url('../svg/logo_long.svg');
+	mask-size: 100%;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	aspect-ratio: 3.5/1;
+	width: 512pt;
+	background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
 }

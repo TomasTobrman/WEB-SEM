@@ -18,6 +18,8 @@ class Application
 
 	public function __construct()
 	{
+		session_start();
+
 		if ($this->twig_loader == null)
 			$this->twig_loader = new \Twig\Loader\FilesystemLoader(APP . 'View');
 

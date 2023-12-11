@@ -1,0 +1,38 @@
+<nav class="navbar">
+	<div class="navbar__section navbar__section--left">
+		<a class="navbar__section__logo" href="/">Pet Care</a>
+	</div>
+	<div class="navbar__section navbar__section--right">
+		{% for key, value in navbar %}
+		{% if key is same as(':login') %}
+		{% if userid != 0 %}
+		<a class="navbar__section__link" href="{{ value.logout }}">
+			logout
+		</a>
+		{% else %}
+		<a class="navbar__section__link" href="{{ value.login }}">
+			login
+		</a>
+		{% endif %}
+		{% elseif key is same as(':action') %}
+		{% for label, link in value %}
+		<a class="navbar__section__link navbar__section__link--action" href="{{ link }}">
+			{{ label }}
+		</a>
+		{% endfor %}
+		{% elseif value is iterable %}
+		{% if key >= roleid %}
+		{% for label, link in value %}
+		<a class="navbar__section__link" href="{{ link }}">
+			{{ label }}
+		</a>
+		{% endfor %}
+		{% endif %}
+		{% else %}
+		<a class="navbar__section__link" href="{{ value }}">
+			{{ key }}
+		</a>
+		{% endif %}
+		{% endfor %}
+	</div>
+</nav>

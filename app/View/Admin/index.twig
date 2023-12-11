@@ -1,0 +1,31 @@
+{% extends '_templates/layout.twig' %}
+
+{% block title %}Admin Panel{% endblock title %}
+
+{% block content %}
+<div class="content">
+	<h1 class="header font-4em">Admin Panel</h1>
+	<div class="flex-center">
+		{% if roleid is same as(1) %}
+		<a class="navbar__section__link" href="/admin/edit/client_order">Orders</a>
+		<a class="navbar__section__link" href="/admin/edit/role">Roles</a>
+		<a class="navbar__section__link" href="/admin/edit/user">Users</a>
+		<a class="navbar__section__link" href="/admin/edit/pet">Pets</a>
+		<a class="navbar__section__link" href="/admin/edit/shift">Shifts</a>
+		<a class="navbar__section__link" href="/admin/edit/service">Services</a>
+
+		{% elseif roleid is same as(2) %}
+		<a class="navbar__section__link" href="/admin/edit/role">Roles</a>
+		<a class="navbar__section__link" href="/admin/edit/user">Users</a>
+		<a class="navbar__section__link" href="/admin/edit/pet">Pets</a>
+		<a class="navbar__section__link" href="/admin/edit/service">Services</a>
+
+		{% elseif roleid is same as(3) %}
+		<a class="navbar__section__link" href="/admin/edit/pet">Pets</a>
+		<a class="navbar__section__link" href="/admin/edit/shift">Shifts</a>
+		<a class="navbar__section__link" href="/admin/edit/service">Services</a>
+
+		{% endif %}
+	</div>
+</div>
+{% endblock content %}

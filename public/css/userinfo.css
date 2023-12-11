@@ -1,6 +1,11 @@
 .userinfo {
 	border-collapse: collapse;
+}
+
+.userinfo--wrapper {
 	margin-top: 16pt;
+	max-width: 600pt;
+	overflow: auto;
 }
 
 .userinfo__row {
@@ -15,4 +20,27 @@
 }
 
 .userinfo__row__cell--value {
+}
+
+.userinfo__button {
+	padding: 8pt;
+	margin: 8pt;
+	background-color: var(--color-primary);
+	border-radius: 4pt;
+	border: none;
+	color: var(--color-background);
+	font-weight: bold;
+	cursor: pointer;
+	text-decoration: none;
+}
+
+.userinfo__button:hover {
+	background-color: var(--color-accent);
+}
+
+.userinfo__button--square {
+	aspect-ratio: 1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
