@@ -24,8 +24,8 @@ class Config
 		define('DB_TYPE', 'mysql');
 		define('DB_HOST', 'localhost');
 		define("DB_NAME", "websem");
-		define("DB_USER", "web");
-		define("DB_PASS", "webaccess");
+		define("DB_USER", "websem_user");
+		define("DB_PASS", "websemaccess");
 		define('DB_CHARSET', 'utf8');
 	}
 }
