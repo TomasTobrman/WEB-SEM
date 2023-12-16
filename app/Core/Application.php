@@ -44,10 +44,10 @@ class Application
 					$this->controller->{$this->action}();
 				}
 			} else {
-				header("location: " . URL . "problem/404");
+				header("location: " . URL . "problem/404", true, 404);
 			}
 		} else {
-			header("location: " . URL . "problem/404");
+			header("location: " . URL . "problem/404", true, 404);
 		}
 	}
 

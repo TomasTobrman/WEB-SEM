@@ -8,7 +8,7 @@
 {% block title %}My Pets{% endblock title %}
 
 {% block content %}
-<div class="content flex-column flex-center">
+<div class="content">
 	<h1 class="header">My Pets</h1>
 	<div class="userinfo--wrapper">
 		<table class="userinfo">
@@ -26,24 +26,18 @@
 				{% endif %}
 				<tr class="userinfo__row">
 					{% for key, value in row %}
-					{% if key is same as('password') %}
-					{% else %}
-					<td class="userinfo__row__cell">
+					<td class="userinfo__row__cell userinfo__row__cell--value"
+						data-column="{{ key|replace({'_': ' ' })|title }}">
 						{% if value is null %}
 						<i>none</i>
 						{% else %}
 						{{ value }}
 						{% endif %}
 					</td>
-					{% endif %}
 					{% endfor %}
 				</tr>
 				{% else %}
-				<tr class="userinfo__row">
-					<th class="userinfo__row__cell userinfo__row__cell--label">
-						nothing here...
-					</th>
-				</tr>
+				<caption>nothing here...</caption>
 				{% endfor %}
 			</tbody>
 		</table>

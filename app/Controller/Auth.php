@@ -24,7 +24,7 @@ class Auth extends \Tirea\Core\Controller
 		}
 
 		if ($_SESSION['userid'] !== 0) {
-			header("location: " . URL . "$destination");
+			header("location: " . URL . "$destination", true, 301);
 			return;
 		}
 
@@ -36,20 +36,20 @@ class Auth extends \Tirea\Core\Controller
 		$email = $_POST['email'];
 		$password = $_POST['password'];
 
-		$query = $this->db->select('user', 'id, email, password, role', "email = '$email'");
+		$query = $this->db->select('user', [':email' => $email]);
 
-		if (!array_key_exists(0, $query)) {
+		if (!$query) {
 			header("location: " . URL . "auth/login");
 			return;
 		}
 
-		if (!password_verify($password, $query[0]['password'])) {
-			header("location: " . URL . "auth/login");
+		if (!password_verify($password, $query['password'])) {
+			header("location: " . URL . "auth/login", true, 301);
 			return;
 		}
 
-		$_SESSION["userid"] = $query[0]['id'];
-		$_SESSION["roleid"] = $query[0]['role'];
+		$_SESSION["userid"] = $query['id'];
+		$_SESSION["roleid"] = $query['role_id'];
 
 		header("location: " . URL . "$destination");
 	}
@@ -64,7 +64,7 @@ class Auth extends \Tirea\Core\Controller
 		$_POST['password'] = password_hash($_POST['password'], PASSWORD_BCRYPT);
 
 		$this->db->insert('user', $_POST);
-		header("location: " . URL . "auth/login");
+		header("location: " . URL . "auth/login", true, 301);
 	}
 
 	public function logout()

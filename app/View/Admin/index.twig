@@ -4,28 +4,32 @@
 
 {% block content %}
 <div class="content">
-	<h1 class="header font-4em">Admin Panel</h1>
-	<div class="flex-center">
-		{% if roleid is same as(1) %}
-		<a class="navbar__section__link" href="/admin/edit/client_order">Orders</a>
-		<a class="navbar__section__link" href="/admin/edit/role">Roles</a>
-		<a class="navbar__section__link" href="/admin/edit/user">Users</a>
-		<a class="navbar__section__link" href="/admin/edit/pet">Pets</a>
-		<a class="navbar__section__link" href="/admin/edit/shift">Shifts</a>
-		<a class="navbar__section__link" href="/admin/edit/service">Services</a>
+	<div class="panel">
+		<div class="panel__section">
+			<h1 class="panel__title">Admin Panel</h1>
+		</div>
+		<div class="panel__section">
+			{% if roleid is same as(1) %}
+			<a class="panel__link" href="/admin/edit/role">Roles</a>
+			<a class="panel__link" href="/admin/edit/user">Users</a>
+			<a class="panel__link" href="/admin/edit/shift">Shifts</a>
+			<a class="panel__link" href="/admin/edit/pet">Pets</a>
+			<a class="panel__link" href="/admin/edit/service">Services</a>
+			<a class="panel__link" href="/admin/edit/client_order">Orders</a>
 
-		{% elseif roleid is same as(2) %}
-		<a class="navbar__section__link" href="/admin/edit/role">Roles</a>
-		<a class="navbar__section__link" href="/admin/edit/user">Users</a>
-		<a class="navbar__section__link" href="/admin/edit/pet">Pets</a>
-		<a class="navbar__section__link" href="/admin/edit/service">Services</a>
+			{% elseif roleid is same as(2) %}
+			<a class="panel__link" href="/admin/edit/user">Users</a>
+			<a class="panel__link" href="/admin/edit/pet">Pets</a>
+			<a class="panel__link" href="/admin/edit/service">Services</a>
+			<a class="panel__link" href="/admin/edit/client_order">Orders</a>
 
-		{% elseif roleid is same as(3) %}
-		<a class="navbar__section__link" href="/admin/edit/pet">Pets</a>
-		<a class="navbar__section__link" href="/admin/edit/shift">Shifts</a>
-		<a class="navbar__section__link" href="/admin/edit/service">Services</a>
+			{% elseif roleid is same as(3) %}
+			<a class="panel__link" href="/admin/edit/shift">Shifts</a>
+			<a class="panel__link" href="/admin/edit/pet">Pets</a>
+			<a class="panel__link" href="/admin/edit/service">Services</a>
 
-		{% endif %}
+			{% endif %}
+		</div>
 	</div>
 </div>
 {% endblock content %}

@@ -3,15 +3,15 @@
 {% block head %}
 <link rel="stylesheet" href="/css/userinfo.css">
 <link rel="stylesheet" href="/css/form.css">
-<script src="/js/jquery-3.7.1.min.js"></script>
+<script src="/node_modules/jquery/dist/jquery.min.js"></script>
 {{ parent() }}
 {% endblock head %}
 
 {% block title %}Edit {{ table|replace({'_': ' '})|title }}{% endblock title %}
 
 {% block content %}
-<div class="content flex-column flex-center">
-	<h1 class="header">{{ table|replace({'_': ' '})|title }}</h1>
+<div class="content">
+	<h1 class="header">Edit Table: '{{ table }}'</h1>
 	<div class="userinfo--wrapper">
 		<table class="userinfo">
 			<tbody>
@@ -21,14 +21,14 @@
 					<td></td>
 					{% for key, value in row %}
 					<th class="userinfo__row__cell userinfo__row__cell--label">
-						{{ key|replace({'_': ' '})|title }}
+						{{ key }}
 					</th>
 					{% endfor %}
 				</tr>
 				{% endif %}
 				<tr class="userinfo__row" data-row="{{ row.id }}">
-					{% if table is same as('user') and (row.role is same as(1) or (row.role is same as(2) and roleid is
-					same as(2))) %}
+					{% if table is same as('user') and (row.role_id is same as(1) or (row.role_id is same as(2) and
+					roleid >= 2)) %}
 					<td class="userinfo__row__cell"></td>
 					{% else %}
 					{% if 2 >= roleid %}
@@ -48,16 +48,12 @@
 					{% endfor %}
 				</tr>
 				{% else %}
-				<tr class="userinfo__row">
-					<th class="userinfo__row__cell userinfo__row__cell--label">
-						nothing here...
-					</th>
-				</tr>
+				<caption>nothing here...</caption>
 				{% endfor %}
 			</tbody>
 		</table>
 	</div>
-	<a href="/admin/add/{{ table }}" class="userinfo__button userinfo__button--square">+</a>
+	<a href="/admin/add/{{ table }}" class="userinfo__button">+</a>
 </div>
 <div class="float">
 	<input id="edit_input" class="form__input hidden" onfocusout="close_edit()" onkeydown="process_edit(event)"

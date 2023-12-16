@@ -23,6 +23,11 @@ class Controller
 			$_SESSION['userid'] = 0;
 		}
 
+		$this->params = [
+			'roleid' => $_SESSION['roleid'],
+			'userid' => $_SESSION['userid'],
+		];
+
 		$links = [
 			'navbar' => [
 				'home' => '/',
@@ -39,11 +44,6 @@ class Controller
 				],
 				':action' => ['order' => '/order'],
 			]
-		];
-
-		$this->params = [
-			'roleid' => $_SESSION['roleid'],
-			'userid' => $_SESSION['userid'],
 		];
 
 		$this->params = array_merge($this->params, $links);

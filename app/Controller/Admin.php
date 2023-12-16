@@ -7,7 +7,7 @@ class Admin extends \Tirea\Core\Controller
 	public function index()
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 3) {
-			header('location: ' . URL . 'problem/401/privileges');
+			header('location: ' . URL . 'problem/401/privileges', true, 301);
 			return;
 		}
 
@@ -17,13 +17,61 @@ class Admin extends \Tirea\Core\Controller
 	public function edit($table)
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 3) {
-			header('location: ' . URL . 'problem/401/privileges');
+			header('location: ' . URL . 'problem/401/privileges', true, 301);
 			return;
 		}
 
+		$roleid = $_SESSION['roleid'];
+
+		switch ($table) {
+			case 'role':
+				if ($roleid > 1) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'user':
+				if ($roleid > 2) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'shift':
+				if ($roleid !== 3 && $roleid !== 1) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'pet':
+				if ($roleid > 3) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'service':
+				if ($roleid > 3) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'client_order':
+				if ($roleid > 2) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			default:
+				header('location: ' . URL . 'problem/404', true, 404);
+				return;
+		}
+
 		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-			$query = $this->db->select($table, "*");
-			$this->render(['table' => $table, 'info' => $query]);
+			$info = $this->db->select($table);
+			if (!$info) {
+				header('location: ' . URL . 'problem/500', true, 500);
+				return;
+			}
+			$this->render(['table' => $table, 'info' => $info]);
 			return;
 		}
 
@@ -33,20 +81,33 @@ class Admin extends \Tirea\Core\Controller
 			unset($_POST['action']);
 			$column = $_POST['column'];
 			$value = $_POST['value'];
+			$id = $_POST['row_id'];
 			$data = [$column => $value];
-			$this->db->update($table, $data, "id = $_POST[row_id]");
-			$query = $this->db->select($table, $column, "id = $_POST[row_id]");
-			echo $query[0][$column];
+
+			if (!$this->db->update($table, $id, $data)) {
+				header('location: ' . URL . 'problem/500', true, 500);
+				return;
+			}
+
+			$query = $this->db->select_($table, [':id' => $id]);
+			if (!$query) {
+				header('location: ' . URL . 'problem/500', true, 500);
+				return;
+			}
+
+			echo $query[$column];
 			return;
 		}
-		
+
 		if ($action === 'insert') {
 			unset($_POST['action']);
+
 			$this->db->insert($table, $_POST);
-			header('location: ' . URL . "admin/edit/$table");
+
+			header('location: ' . URL . "admin/edit/$table", true, 301);
 			return;
 		}
-		
+
 		if ($action === 'remove') {
 			unset($_POST['action']);
 			$this->db->remove($table, "id = $_POST[row_id]");
@@ -57,11 +118,61 @@ class Admin extends \Tirea\Core\Controller
 	public function add($table)
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 3) {
-			header('location: ' . URL . 'problem/401/privileges');
+			header('location: ' . URL . 'problem/401/privileges', true, 401);
 			return;
 		}
 
-		$query = $this->db->select($table, "*");
+		$roleid = $_SESSION['roleid'];
+
+		switch ($table) {
+			case 'role':
+				if ($roleid > 1) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'user':
+				if ($roleid > 2) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'shift':
+				if ($roleid !== 3 && $roleid !== 1) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'pet':
+				if ($roleid > 3) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'service':
+				if ($roleid > 3) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			case 'client_order':
+				if ($roleid > 2) {
+					header('location: ' . URL . 'problem/401/privileges', true, 401);
+					return;
+				}
+				break;
+			default:
+				header('location: ' . URL . 'problem/404', true, 404);
+				return;
+		}
+
+		$query = $this->db->select($table);
+
+		if (!$query) {
+			header('location: ' . URL . 'problem/500', true, 500);
+			return;
+		}
+
 		$this->render(['table' => $table, 'info' => $query]);
 	}
 }
