@@ -2,12 +2,14 @@
 
 namespace Tirea\Model;
 
+// database connection and interface
 class DB
 {
-	private $pdo;
+	private \PDO $pdo;
 
 	private $options = [\PDO::ATTR_CURSOR => \PDO::CURSOR_FWDONLY];
 
+	// default row values (all nulls)
 	private $defaults = [
 		'role' => [
 			':id'          => null,
@@ -53,6 +55,8 @@ class DB
 		],
 	];
 
+	// conditions
+	// variable amount of data provided
 	private $where = [
 		'role' => '(id = :id OR :id IS NULL)
 					AND (label = :label OR :label IS NULL)
@@ -86,7 +90,7 @@ class DB
 					AND (service_id = :service_id OR :service_id IS NULL)',
 	];
 
-
+	// create a database connection
 	public function __construct()
 	{
 		$this->pdo = new \PDO(DB_TYPE . ":host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USER, DB_PASS);
@@ -94,6 +98,7 @@ class DB
 		$this->pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 	}
 
+	// select from a table on conditions
 	public function select($table, $conditions = array(), $compress = true): false|array
 	{
 		if (!array_key_exists($table, $this->defaults)) return false;
@@ -110,6 +115,7 @@ class DB
 		return $res;
 	}
 
+	// insert values into a table
 	public function insert($table, $values = array()): bool
 	{
 		if (!array_key_exists($table, $this->defaults)) return false;
@@ -130,6 +136,7 @@ class DB
 		return $stmt->execute($values);
 	}
 
+	// update values for a row with id in a table
 	public function update($table, $id, $values = array()): bool
 	{
 		if (!array_key_exists($table, $this->defaults)) return false;
@@ -140,15 +147,16 @@ class DB
 			$query .= "$key=:$key, ";
 		}
 
-		trim($query, ', ');
-		$query .= " WHERE id=:id";
+		$query = rtrim($query, ', ');
+		$query .= ' WHERE id = :id';
 
-		$values[':id'] = $id;
-
-		$stmt = $this->pdo->prepare($query[$table], $this->options);
-		return $stmt->execute(array_merge($this->defaults[$table], $values));
+		$stmt = $this->pdo->prepare($query, $this->options);
+		$stmt->bindValue(':id', intval($id), \PDO::PARAM_INT);
+		foreach ($values as $key => $val) $stmt->bindValue(":$key", $val);
+		return $stmt->execute();
 	}
 
+	// delete a row from a table on conditions
 	public function delete($table, $conditions = array()): bool
 	{
 		if (!array_key_exists($table, $this->defaults)) return false;

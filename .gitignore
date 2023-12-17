@@ -7,8 +7,8 @@ composer.lock
 package-lock.json
 
 vendor/
-node_modules/
-mysqlworkbench/
+public/node_modules/
+public/storage/
 
 .idea
 .vscode

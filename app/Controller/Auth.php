@@ -2,8 +2,10 @@
 
 namespace Tirea\Controller;
 
+// authentication pages
 class Auth extends \Tirea\Core\Controller
 {
+	// forgot password (not implemented)
 	public function forgot()
 	{
 		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -14,8 +16,10 @@ class Auth extends \Tirea\Core\Controller
 		header("location: " . URL . "");
 	}
 
+	// login page
 	public function login()
 	{
+		// what page to redirect to after login
 		$destination = "";
 
 		if (array_key_exists('to', $_GET)) {
@@ -54,6 +58,7 @@ class Auth extends \Tirea\Core\Controller
 		header("location: " . URL . "$destination");
 	}
 
+	// register page
 	public function signup()
 	{
 		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -67,6 +72,7 @@ class Auth extends \Tirea\Core\Controller
 		header("location: " . URL . "auth/login", true, 301);
 	}
 
+	// logout
 	public function logout()
 	{
 		$_SESSION["userid"] = 0;

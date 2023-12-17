@@ -10,33 +10,40 @@ class Application
 
 	private $params = array();
 
-	private $twig_loader = null;
+	private \Twig\Loader\FilesystemLoader $twig_loader = null;
 
-	private $twig = null;
+	private \Twig\Environment $twig = null;
 
-	private $db = null;
+
 
 	public function __construct()
 	{
 		session_start();
 
+		// make a new twig loader instance
 		if ($this->twig_loader == null)
 			$this->twig_loader = new \Twig\Loader\FilesystemLoader(APP . 'View');
 
+		// make a new twig instance
 		if ($this->twig == null)
 			$this->twig = new \Twig\Environment($this->twig_loader);
 
+		// make a new database connection
 		if ($this->db == null)
 			$this->db = new \Tirea\Model\DB();
 
+		// get info from url
 		$this->split_url();
 
 		if (!$this->controller) {
+			// render home page
 			$page = new \Tirea\Controller\Home($this->twig, $this->db);
 			$page->index();
 		} elseif (file_exists(APP . "Controller/$this->controller.php")) {
 			$this->controller = "\\Tirea\\Controller\\$this->controller";
 			$this->controller = new $this->controller($this->twig, $this->db);
+
+			// call controller action
 			if (method_exists($this->controller, $this->action)) {
 				if (!empty($this->params)) {
 					call_user_func_array(array($this->controller, $this->action), $this->params);
@@ -51,6 +58,7 @@ class Application
 		}
 	}
 
+	// get info from the url
 	private function split_url()
 	{
 		if (!isset($_GET["url"])) return;

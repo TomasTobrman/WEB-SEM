@@ -1,22 +1,22 @@
 {% extends '_templates/layout.twig' %}
 
-{% block title %}User Panel{% endblock title %}
-
 {% block content %}
 <div class="content">
 	<div class="panel">
 		<div class="panel__section">
-			<h1 class="panel__title">User Panel</h1>
+			<h1 class="panel__title">
+				{% block title %}User Panel{% endblock title %}
+			</h1>
 		</div>
 		<div class="panel__section">
 			{% if 5 >= roleid %}
-			<a class="navbar__section__link" href="/user/info">My Account</a>
-			<a class="navbar__section__link" href="/user/orders">My Orders</a>
-			<a class="navbar__section__link" href="/user/pets">My Pets</a>
+			<a class="panel__link" href="/user/info">My Account</a>
+			<a class="panel__link" href="/user/orders">My Orders</a>
+			<a class="panel__link" href="/user/pets">My Pets</a>
 			{% endif %}
 
 			{% if 4 >= roleid %}
-			<a class="navbar__section__link" href="/user/shifts">My Shifts</a>
+			<a class="panel__link" href="/user/shifts">My Shifts</a>
 			{% endif %}
 		</div>
 	</div>

@@ -2,8 +2,10 @@
 
 namespace Tirea\Controller;
 
+// order page
 class Order extends \Tirea\Core\Controller
 {
+	// mage an order
 	public function index()
 	{
 		if (!array_key_exists('userid', $_SESSION) or $_SESSION['userid'] <= 0) {
@@ -54,6 +56,8 @@ class Order extends \Tirea\Core\Controller
 		header('location: ' . URL . "order/confirmation", true, 301);
 	}
 
+	// order confirmation
+	// FIX: check order
 	public function confirmation()
 	{
 		if (!array_key_exists('userid', $_SESSION) or $_SESSION['userid'] <= 0) {

@@ -2,8 +2,10 @@
 
 namespace Tirea\Controller;
 
+// administration pages
 class Admin extends \Tirea\Core\Controller
 {
+	// panel with links to edit pages
 	public function index()
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 3) {
@@ -14,6 +16,7 @@ class Admin extends \Tirea\Core\Controller
 		$this->render();
 	}
 
+	// edit table
 	public function edit($table)
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 3) {
@@ -23,6 +26,7 @@ class Admin extends \Tirea\Core\Controller
 
 		$roleid = $_SESSION['roleid'];
 
+		// check privileges
 		switch ($table) {
 			case 'role':
 				if ($roleid > 1) {
@@ -65,6 +69,7 @@ class Admin extends \Tirea\Core\Controller
 				return;
 		}
 
+		// display page with an info table
 		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 			$info = $this->db->select($table);
 			if (!$info) {
@@ -77,6 +82,7 @@ class Admin extends \Tirea\Core\Controller
 
 		$action = $_POST['action'];
 
+		// update value in a table
 		if ($action === 'update') {
 			unset($_POST['action']);
 			$column = $_POST['column'];
@@ -99,6 +105,7 @@ class Admin extends \Tirea\Core\Controller
 			return;
 		}
 
+		// insert a row into a table
 		if ($action === 'insert') {
 			unset($_POST['action']);
 
@@ -108,6 +115,7 @@ class Admin extends \Tirea\Core\Controller
 			return;
 		}
 
+		// remove a row from a table
 		if ($action === 'remove') {
 			unset($_POST['action']);
 			$this->db->remove($table, "id = $_POST[row_id]");
@@ -115,6 +123,7 @@ class Admin extends \Tirea\Core\Controller
 		}
 	}
 
+	// add a row into a table
 	public function add($table)
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 3) {
@@ -124,6 +133,7 @@ class Admin extends \Tirea\Core\Controller
 
 		$roleid = $_SESSION['roleid'];
 
+		// check privileges
 		switch ($table) {
 			case 'role':
 				if ($roleid > 1) {
@@ -166,6 +176,7 @@ class Admin extends \Tirea\Core\Controller
 				return;
 		}
 
+		// FIX: rework
 		$query = $this->db->select($table);
 
 		if (!$query) {

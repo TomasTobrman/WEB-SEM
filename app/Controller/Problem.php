@@ -2,6 +2,8 @@
 
 namespace Tirea\Controller;
 
+// error pages
+// TODO: rework
 class Problem extends \Tirea\Core\Controller
 {
 	public function index()
@@ -9,6 +11,7 @@ class Problem extends \Tirea\Core\Controller
 		$this->render();
 	}
 
+	// 404 error
 	public function _404($reason = "page_not_found")
 	{
 		$msg = "";
@@ -19,6 +22,7 @@ class Problem extends \Tirea\Core\Controller
 		$this->render(['msg' => $msg]);
 	}
 
+	// 401 error
 	public function _401($reason = "invalid_user_id")
 	{
 		$msg = "";
@@ -31,6 +35,7 @@ class Problem extends \Tirea\Core\Controller
 		$this->render(['msg' => $msg]);
 	}
 
+	// 500 error
 	public function _500($reason = "server_error")
 	{
 		$msg = "";

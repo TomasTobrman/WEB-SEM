@@ -40,9 +40,9 @@
 					{% endif %}
 					{% for key, value in row %}
 					<td class="userinfo__row__cell userinfo__row__cell--value" data-column="{{ key }}"
-						data-row="{{ row.id }}" {% if table is same as('user') and (row.role is same as(1) or (row.role
-						is same as(2) and roleid is same as(2))) %} {% else %} ondblclick="open_edit(this, '{{ key }}')"
-						{% endif %}>
+						data-row="{{ row.id }}" {% if key is same as('id') or (table is same as('user') and (row.role_id
+						is same as(1) or (row.role_id is same as(2) and roleid is same as(2)))) %} {% else %}
+						ondblclick="open_edit(this, '{{ key }}')" {% endif %}>
 						{{ value }}
 					</td>
 					{% endfor %}
