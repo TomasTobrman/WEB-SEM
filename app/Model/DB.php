@@ -5,7 +5,7 @@ namespace Tirea\Model;
 // database connection and interface
 class DB
 {
-	private \PDO $pdo;
+	private \PDO|null $pdo;
 
 	private $options = [\PDO::ATTR_CURSOR => \PDO::CURSOR_FWDONLY];
 

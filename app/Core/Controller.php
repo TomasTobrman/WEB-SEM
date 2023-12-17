@@ -4,13 +4,13 @@ namespace Tirea\Core;
 
 class Controller
 {
-	protected \Tirea\Model\DB $db = null;
+	protected \Tirea\Model\DB|null $db = null;
 
-	protected \Twig\Environment $twig = null;
+	protected \Twig\Environment|null $twig = null;
 
 	protected $params = array();
 
-	public function __construct($twig, $db)
+	public function __construct(\Twig\Environment $twig, \Tirea\Model\DB $db)
 	{
 		$this->twig = $twig;
 		$this->db = $db;

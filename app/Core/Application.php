@@ -10,11 +10,11 @@ class Application
 
 	private $params = array();
 
-	private \Twig\Loader\FilesystemLoader $twig_loader = null;
+	private \Twig\Loader\FilesystemLoader|null $twig_loader = null;
 
-	private \Twig\Environment $twig = null;
+	private \Twig\Environment|null $twig = null;
 
-
+	private \Tirea\Model\DB|null $db = null;
 
 	public function __construct()
 	{
