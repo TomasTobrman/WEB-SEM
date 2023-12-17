@@ -95,7 +95,7 @@ class Admin extends \Tirea\Core\Controller
 				return;
 			}
 
-			$query = $this->db->select_($table, [':id' => $id]);
+			$query = $this->db->select($table, [':id' => $id]);
 			if (!$query) {
 				header('location: ' . URL . 'problem/500', true, 500);
 				return;
@@ -118,7 +118,7 @@ class Admin extends \Tirea\Core\Controller
 		// remove a row from a table
 		if ($action === 'remove') {
 			unset($_POST['action']);
-			$this->db->remove($table, "id = $_POST[row_id]");
+			$this->db->delete($table, [':id' => $_POST['row_id']]);
 			return;
 		}
 	}
