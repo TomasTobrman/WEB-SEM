@@ -7,6 +7,7 @@
 .userinfo--wrapper {
 	margin-top: 16pt;
 	width: 100%;
+	overflow-x: auto;
 }
 
 .userinfo__row {
@@ -14,22 +15,20 @@
 }
 
 .userinfo__row__cell {
-	padding: 4pt 0;
+	padding: 4pt;
+	margin: 8pt;
 }
 
 .userinfo__row__cell--label {
 	text-align: left;
 }
 
-.userinfo__row__cell--value {
-	display: flex;
-	flex-direction: row;
-	justify-content: flex-end;
+.userinfo__row__cell--value > * {
+	margin-inline: max(1rem, auto);
 }
 
 .userinfo__button {
 	padding: 8pt;
-	margin: 8pt auto;
 	background-color: var(--color-primary);
 	border-radius: 4pt;
 	border: none;
@@ -42,7 +41,9 @@
 	align-items: center;
 }
 
-.userinfo__button:hover {
+.userinfo__button:hover,
+.userinfo__button:focus
+{
 	background-color: var(--color-accent);
 }
 
@@ -95,6 +96,11 @@
 }
 
 @media only screen and (max-width: 768px) {
+	.userinfo__button {
+		aspect-ratio: auto;
+		height: 100%;
+	}
+
 	.userinfo__row__cell--label {
 		display: none;
 	}
@@ -112,9 +118,5 @@
 	.userinfo__row__cell--value::before {
 		content: attr(data-column);
 		font-weight: bold;
-	}
-
-	.userinfo--wrapper {
-		overflow-x: auto;
 	}
 }
