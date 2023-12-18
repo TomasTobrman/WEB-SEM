@@ -2,16 +2,23 @@
 
 namespace Tirea\Controller;
 
-// error pages
 // TODO: rework
+/**
+ * Error Controller
+ * @extends \Tirea\Core\Controller
+ */
 class Problem extends \Tirea\Core\Controller
 {
+	/** Display a general error */
 	public function index()
 	{
 		$this->render();
 	}
 
-	// 404 error
+	/**
+	 * Displays a 404 error
+	 * @param string $reason key for a display message
+	 */
 	public function _404($reason = "page_not_found")
 	{
 		$msg = "";
@@ -22,7 +29,10 @@ class Problem extends \Tirea\Core\Controller
 		$this->render(['msg' => $msg]);
 	}
 
-	// 401 error
+	/**
+	 * Displays a 401 error
+	 * @param string $reason key for a display message
+	 */
 	public function _401($reason = "invalid_user_id")
 	{
 		$msg = "";
@@ -35,7 +45,10 @@ class Problem extends \Tirea\Core\Controller
 		$this->render(['msg' => $msg]);
 	}
 
-	// 500 error
+	/**
+	 * Displays a 500 error
+	 * @param string $reason key for a display message
+	 */
 	public function _500($reason = "server_error")
 	{
 		$msg = "";

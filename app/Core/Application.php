@@ -2,20 +2,28 @@
 
 namespace Tirea\Core;
 
+/** Application entry point */
 class Application
 {
+	/** @var string|object $controller Controller to call on its url */
 	private $controller = null;
 
+	/** @var string $action Method of the controller to call on its url */
 	private $action = null;
 
+	/** @var array $params Method parameters specified by the url */
 	private $params = array();
 
+	/** @var \Twig\Loader\FilesystemLoader|null $twig_loader Twig filesystem loader */
 	private \Twig\Loader\FilesystemLoader|null $twig_loader = null;
 
+	/** @var \Twig\Environment|null $twig Twig environment instance for page rendering */
 	private \Twig\Environment|null $twig = null;
 
+	/** @var \Tirea\Model\DB|null $db Database model instance */
 	private \Tirea\Model\DB|null $db = null;
 
+	/** Start application and call the right controller action */
 	public function __construct()
 	{
 		session_start();
@@ -58,7 +66,7 @@ class Application
 		}
 	}
 
-	// get info from the url
+	/** Get info from the url */
 	private function split_url()
 	{
 		if (!isset($_GET["url"])) return;

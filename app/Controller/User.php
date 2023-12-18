@@ -2,10 +2,13 @@
 
 namespace Tirea\Controller;
 
-// info about the user
+/**
+ * User's info Controller
+ * @extends \Tirea\Core\Controller
+ */
 class User extends \Tirea\Core\Controller
 {
-	// panel with links to info pages for the user
+	/** Panel with links to info pages for the user */
 	public function index()
 	{
 		$roleid = $_SESSION['roleid'];
@@ -18,7 +21,7 @@ class User extends \Tirea\Core\Controller
 		$this->render();
 	}
 
-	// info about the user
+	/** Info about the user */
 	public function info()
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 6) {
@@ -85,7 +88,7 @@ class User extends \Tirea\Core\Controller
 		$this->render(['info' => $query_user]);
 	}
 
-	// user's orders
+	/** Info about user's orders */
 	public function orders()
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 6) {
@@ -138,7 +141,7 @@ class User extends \Tirea\Core\Controller
 		$this->render(['info' => $info]);
 	}
 
-	// user's pets
+	/** Info about user's pets */
 	public function pets()
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 6) {
@@ -157,7 +160,7 @@ class User extends \Tirea\Core\Controller
 		$this->render(['info' => $query]);
 	}
 
-	// user's shifts
+	/** Info about user's shifts */
 	public function shifts()
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 5) {

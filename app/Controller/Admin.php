@@ -2,10 +2,13 @@
 
 namespace Tirea\Controller;
 
-// administration pages
+/**
+ * Administration Controller
+ * @extends \Tirea\Model\DB
+ */
 class Admin extends \Tirea\Core\Controller
 {
-	// panel with links to edit pages
+	/** Panel with links to edit pages */
 	public function index()
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 3) {
@@ -16,7 +19,10 @@ class Admin extends \Tirea\Core\Controller
 		$this->render();
 	}
 
-	// edit table
+	/**
+	 * Edit a specified table
+	 * @param string $table database table to display and edit
+	 */
 	public function edit($table)
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 3) {
@@ -123,7 +129,10 @@ class Admin extends \Tirea\Core\Controller
 		}
 	}
 
-	// add a row into a table
+	/**
+	 * Add a row into a table
+	 * @param string $table database to add a row to
+	 */
 	public function add($table)
 	{
 		if (!array_key_exists('roleid', $_SESSION) or $_SESSION['roleid'] >= 3) {

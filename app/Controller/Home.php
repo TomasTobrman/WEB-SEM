@@ -2,9 +2,13 @@
 
 namespace Tirea\Controller;
 
-// home page
+/**
+ * Home page Controller
+ * @extends \Tirea\Core\Controller
+ */
 class Home extends \Tirea\Core\Controller
 {
+	/** Home page */
 	public function index()
 	{
 		$this->render();

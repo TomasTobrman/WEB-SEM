@@ -2,14 +2,16 @@
 
 namespace Tirea\Model;
 
-// database connection and interface
+/** Database connection and interface */
 class DB
 {
+	/** @var \PDO|null $pdo Database connection interface */
 	private \PDO|null $pdo;
 
+	/** @var array $options Default PDO options */
 	private $options = [\PDO::ATTR_CURSOR => \PDO::CURSOR_FWDONLY];
 
-	// default row values (all nulls)
+	/** @var array $defaults default row values (all nulls) */
 	private $defaults = [
 		'role' => [
 			':id'          => null,
@@ -55,8 +57,7 @@ class DB
 		],
 	];
 
-	// conditions
-	// variable amount of data provided
+	/** @var array $where SQL conditions with variable amount of providable data */
 	private $where = [
 		'role' => '(id = :id OR :id IS NULL)
 					AND (label = :label OR :label IS NULL)
@@ -90,7 +91,7 @@ class DB
 					AND (service_id = :service_id OR :service_id IS NULL)',
 	];
 
-	// create a database connection
+	/** Create a database connection */
 	public function __construct()
 	{
 		$this->pdo = new \PDO(DB_TYPE . ":host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USER, DB_PASS);
@@ -98,7 +99,13 @@ class DB
 		$this->pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 	}
 
-	// select from a table on conditions
+	/**
+	 * Select from a table on conditions
+	 * @param string $table Database table identifier
+	 * @param array $conditions SQL WHERE conditions to uphold while selecting and element
+	 * @param bool $compress If there is only one result, return it as the top element
+	 * @return array|false Selection result or false if something failed
+	 */
 	public function select($table, $conditions = array(), $compress = true): false|array
 	{
 		if (!array_key_exists($table, $this->defaults)) return false;
@@ -115,7 +122,12 @@ class DB
 		return $res;
 	}
 
-	// insert values into a table
+	/**
+	 * Insert values into a table
+	 * @param string $table Database table identifier
+	 * @param array $values Values to insert into the table
+	 * @return bool Insert status
+	 */
 	public function insert($table, $values = array()): bool
 	{
 		if (!array_key_exists($table, $this->defaults)) return false;
@@ -136,7 +148,13 @@ class DB
 		return $stmt->execute($values);
 	}
 
-	// update values for a row with id in a table
+	/**
+	 * Update values for a row with id in a table
+	 * @param string $table Databse table identifier
+	 * @param int|string $id ID of the row to update
+	 * @param array $values Values to update on the row
+	 * @return bool Update status
+	 */
 	public function update($table, $id, $values = array()): bool
 	{
 		if (!array_key_exists($table, $this->defaults)) return false;
@@ -156,7 +174,12 @@ class DB
 		return $stmt->execute();
 	}
 
-	// delete a row from a table on conditions
+	/**
+	 * Delete a row from a table on conditions
+	 * @param string $table Database table identifier
+	 * @param array $conditions SQL WHERE conditions to uphold while deleting rows
+	 * @return bool Delete status
+	 */
 	public function delete($table, $conditions = array()): bool
 	{
 		if (!array_key_exists($table, $this->defaults)) return false;

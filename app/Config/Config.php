@@ -2,8 +2,10 @@
 
 namespace Tirea\Config;
 
+/** Set default globals */
 class Config
 {
+	/** Call define functions */
 	public function __construct()
 	{
 		$this->define_url();
@@ -11,7 +13,7 @@ class Config
 		$this->define_storage();
 	}
 
-	// url specific defines
+	/** Url specific globals */
 	private function define_url()
 	{
 		define('URL_PUBLIC_FOLDER', 'public');
@@ -21,7 +23,7 @@ class Config
 		define('URL', URL_PROTOCOL . URL_DOMAIN . URL_SUB_FOLDER);
 	}
 
-	// database specific defines
+	/** Database specific globals */
 	private function define_db()
 	{
 		define('DB_TYPE', 'mysql');
@@ -32,7 +34,7 @@ class Config
 		define('DB_CHARSET', 'utf8');
 	}
 
-	// storage specific defines
+	/** Storage specific globals */
 	private function define_storage()
 	{
 		define('STORAGE', ROOT . 'public' . DIRECTORY_SEPARATOR . 'storage' . DIRECTORY_SEPARATOR);

@@ -2,14 +2,23 @@
 
 namespace Tirea\Core;
 
+/** Controller base class */
 class Controller
 {
+	/** @var \Tirea\Model\DB|null $db Database connection model */
 	protected \Tirea\Model\DB|null $db = null;
 
+	/** @var \Twig\Environment|null $twig Twig environment for page rendering */
 	protected \Twig\Environment|null $twig = null;
 
+	/** @var array $params Default twig page parameters */
 	protected $params = array();
 
+	/**
+	 * Create a controller instance and assign default values
+	 * @param \Twig\Environment $twig Provided twig environment for page rendering
+	 * @param \Tirea\Model\DB $db Provided databse connection model
+	 */
 	public function __construct(\Twig\Environment $twig, \Tirea\Model\DB $db)
 	{
 		$this->twig = $twig;
@@ -59,6 +68,10 @@ class Controller
 		$this->params = array_merge($this->params, $links);
 	}
 
+	/**
+	 * Render a twig page
+	 * @param array $params overwriting twig page parameters
+	 */
 	protected function render($params = array())
 	{
 		$trace = debug_backtrace();
