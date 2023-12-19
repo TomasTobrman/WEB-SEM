@@ -171,8 +171,10 @@ class User extends \Tirea\Core\Controller
 		$userid = $_SESSION['userid'];
 		$query = $this->db->select('shift', [':user_id' => $userid], false);
 
-		foreach ($query as &$entry)
-			unset($entry['user_id']);
+		if ($query) {
+			foreach ($query as &$entry)
+				unset($entry['user_id']);
+		}
 
 		$this->render(['info' => $query]);
 	}
