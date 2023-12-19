@@ -28,9 +28,9 @@ class Config
 	{
 		define('DB_TYPE', 'mysql');
 		define('DB_HOST', 'localhost');
-		define('DB_NAME', 'websem');
-		define('DB_USER', 'websem_user');
-		define('DB_PASS', 'websemaccess');
+		define('DB_NAME', 'ttobrman_web');
+		define('DB_USER', 'root');
+		define('DB_PASS', '');
 		define('DB_CHARSET', 'utf8');
 	}
 
