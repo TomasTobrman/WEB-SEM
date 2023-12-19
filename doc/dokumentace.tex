@@ -1,0 +1,130 @@
+\documentclass[12pt, oneside]{article}
+\usepackage{geometry}
+\geometry{a4paper}
+\usepackage[parfill]{parskip}
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage[czech]{babel}
+\usepackage{listings}
+
+%SetFonts
+
+\lstset{basicstyle=\footnotesize\ttfamily,breaklines=true}
+
+%SetFonts
+
+\title{\textbf{Portál služeb hlídání domácích mazlíčků}\\KIV/WEB}
+\author{Tomáš Tobrman\\ttobrman@students.zcu.cz}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\newpage
+
+\section{Použité technologie}
+
+\begin{itemize}
+	\item \textbf{PHP} - Server
+	\item \textbf{JavaScript} - Responzivní navigační menu
+	\item \textbf{AJAX} - Odesílání POST požadavků z JavaScriptu
+	\item \textbf{Composer} - Stažení následujících serverových balíčků
+	\begin{itemize}
+		\item \textbf{Twig} - Šablonovací systém pro dynamické vykreslování webových stránek
+		\item \textbf{Whoops} - Zachycení a stylovaný výpis serverových chyb a vyjímek
+	\end{itemize}
+	\item \textbf{Node Package Manager (npm)} - Stažení následujících klientských balíčků
+	\begin{itemize}
+		\item \textbf{JQuery} - Jednodušší odesílání požadavků na server přes AJAX
+		\item \textbf{Bootstrap} - Jednoduché stylování webových stránek
+		\item \textbf{Font Awesome} - Ikony
+	\end{itemize}
+\end{itemize}
+
+\newpage
+
+\section{Adresářová struktura aplikace}
+
+\begin{lstlisting}
+root
+|-- app/
+|   |-- Config/Config.php           -- application configuration
+|   |-- Controller/
+|   |   `-- <controller name>.php
+|   |-- Core/
+|   |   |-- Application.php         -- application entry point
+|   |   `-- Controller.php          -- base controller class
+|   |-- Model/DB.php                -- database interface
+|   `-- View/
+|       |-- _templates/
+|       |   |-- layout.twig         -- main page layout template
+|       |   `-- navbar.twig         -- navigation menu template
+|       `-- <controller name>/
+|           `-- <page name>.twig
+|-- doc/...                         -- dokumentation files
+|-- public/                         -- document root
+|   |-- css/
+|   |   |-- fonts/                  -- website fonts
+|   |   |-- _colors.css             -- website colorscheme
+|   |   |-- _fonts.css              -- website fonts
+|   |   |-- _classes.css            -- modifier classes
+|   |   `-- ...
+|   |-- favicon/
+|   |   |-- favicon.png
+|   |   `-- favicon.svg
+|   |-- js/
+|   |   |-- admin.js
+|   |   `-- navbar.js
+|   |-- node_modules/...            -- npm packages
+|   |-- storage/photos/...          -- user uploaded photos
+|   |-- svg/
+|   |   |-- logo_long.svg
+|   |   `-- logo_small.svg
+|   |-- .htaccess                   -- server configuration
+|   |-- index.php                   -- server entry point
+|   `-- package.json                -- npm configuration
+|-- vendor/...                      -- composer packages
+|-- .htaccess                       -- server configuration
+|-- composer.json                   -- composer configuration
+|-- create.sql                      -- SQL create database
+`-- README.md
+\end{lstlisting}
+
+\newpage
+
+\section{Architektura aplikace}
+
+Soubor \texttt{public/index.php} je výchozím bodem serveru, na který je každá url adresa přesměrována. Ten vytvoří instanci \texttt{app/Config/Config.php}, pro nastavení aplikace, a~\texttt{app/Core/Application.php}, která má na starost rozdělení url adresy a~invokování metody správného controlleru ze složky \texttt{app/Controller/}.
+
+Každá třída ze složky \texttt{app/Controller/} dědí funkčnost z~výchozího controlleru \texttt{app/Core/Controller.php}. Jeho metodou \texttt{Controller::render(\$params)} je pak každá stránka vykreslována.
+
+Soubor \texttt{app/Model/DB.php} obsahuje třídu poskytující připojení k databázi a operace na ní, kterými jsou \texttt{SELECT, INSERT, UPDATE, DELETE}.
+
+\section{Výchozí uživatelé}
+
+Výchozími uživateli jsou:
+
+\begin{itemize}
+	\item Owner
+	\begin{itemize}
+		\item \texttt{ttobrman@students.zcu.cz}
+		\item \texttt{ansi\_c90}
+	\end{itemize}
+	\item Admin
+	\begin{itemize}
+		\item \texttt{admin@petcare.com}
+		\item \texttt{pet\_care}
+	\end{itemize}
+	\item Manager
+	\begin{itemize}
+		\item \texttt{johndoe@email.com}
+		\item \texttt{johnpass}
+	\end{itemize}
+	\item Employee
+	\begin{itemize}
+		\item \texttt{janedoe@email.com}
+		\item \texttt{janepass}
+	\end{itemize}
+\end{itemize}
+
+\end{document}
