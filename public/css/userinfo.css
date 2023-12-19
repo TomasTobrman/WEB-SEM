@@ -106,7 +106,6 @@
 	}
 
 	.userinfo__row__cell--value {
-		width: 100%;
 		display: grid;
 		grid-template-columns: 10ch auto;
 		justify-content: left;
